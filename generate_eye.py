@@ -110,8 +110,8 @@ def render(langs):
 <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="{ex0:.1f}" y1="0" x2="{ex1:.1f}" y2="0">{''.join(stops)}</linearGradient></defs>
 <style>.t{{font:600 22px 'Segoe UI',Ubuntu,Arial,sans-serif;fill:#fff}}.p{{font:400 20px 'Segoe UI',Ubuntu,Arial,sans-serif;fill:#b8bac6}}
 .h{{font:700 40px 'Segoe UI',Ubuntu,Arial,sans-serif;fill:#ff6e96}}
-.l{{fill:none;stroke:url(#g);stroke-width:6;stroke-linecap:round}}</style>
-<rect x="20" y="20" width="{W-40}" height="{H-40}" rx="10" fill="#282a36" stroke="#e4e2e2" stroke-width="2.5"/>
+.l{{fill:none;stroke:url(#g);stroke-width:6;stroke-linecap:round}}
+@media (prefers-color-scheme: light){{.t{{fill:#1f2328}}.p{{fill:#59636e}}}}</style>
 <text x="{cx}" y="92" text-anchor="middle" class="h">Most Used Languages</text>
 <g class="l">{''.join(f'<path d="{p}"/>' for p in lids + rays)}
 <circle cx="{cx}" cy="{cy}" r="{r_iris}"/></g>
