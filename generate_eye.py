@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates an SVG "Most Used Languages" card where an eye is colored by language share."""
-import json, math, os, sys, urllib.request
+import base64, json, math, os, sys, urllib.request
 
 USER = os.environ.get("GH_USER") or os.environ.get("GITHUB_REPOSITORY_OWNER")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -8,6 +8,9 @@ EXCLUDE_REPOS = set(filter(None, os.environ.get("EXCLUDE_REPOS", "").split(","))
 EXCLUDE_LANGS = {s.lower() for s in filter(None, os.environ.get("EXCLUDE_LANGS", "").split(","))}
 MAX_LANGS = int(os.environ.get("MAX_LANGS", "5"))
 OUT = os.environ.get("OUT", "languages.svg")
+FONT_BASE = "https://raw.githubusercontent.com/google/fonts/main/ofl/almendra/"
+FONT_FILES = {("400", "normal"): "Almendra-Regular.ttf", ("700", "normal"): "Almendra-Bold.ttf", ("400", "italic"): "Almendra-Italic.ttf"}
+FALLBACK_FONT = "Georgia,'Times New Roman',serif"
 
 COLORS = {  # GitHub linguist colors
     "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "CSS": "#663399", "HTML": "#e34c26",
@@ -78,6 +81,26 @@ def eye_paths(cx, cy, s):
     return parts, rays
 
 
+def font_faces(*variants):
+    """Downloads Almendra from Google Fonts and returns base64 @font-face rules to embed in the SVG."""
+    out = ""
+    for weight, style in variants:
+        fn = FONT_FILES[(weight, style)]
+        try:
+            req = urllib.request.Request(FONT_BASE + fn, headers={"User-Agent": "eye-langs"})
+            data = base64.b64encode(urllib.request.urlopen(req, timeout=30).read()).decode()
+        except Exception as e:
+            print("font download failed:", fn, e)
+            continue
+        out += (f"@font-face{{font-family:'Almendra';font-weight:{weight};font-style:{style};"
+                f"src:url(data:font/ttf;base64,{data}) format('truetype')}}")
+    return out
+
+
+FONT = f"'Almendra',{FALLBACK_FONT}"
+LIGHT = "@media (prefers-color-scheme: light){.t,.s{fill:#1f2328}.p{fill:#59636e}}"
+
+
 def render(langs):
     W = 868
     s = 3.6
@@ -106,17 +129,35 @@ def render(langs):
             f'<text x="{x:.1f}" y="{y + 38:.1f}" text-anchor="middle" class="t">{name}</text>'
             f'<text x="{x:.1f}" y="{y + 64:.1f}" text-anchor="middle" class="p">{pct:.2f}%</text>')
     H = int(base + depth + 64 + 40)
+    faces = font_faces(("400", "normal"), ("700", "normal"))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="{ex0:.1f}" y1="0" x2="{ex1:.1f}" y2="0">{''.join(stops)}</linearGradient></defs>
-<style>.t{{font:600 22px 'Segoe UI',Ubuntu,Arial,sans-serif;fill:#fff}}.p{{font:400 20px 'Segoe UI',Ubuntu,Arial,sans-serif;fill:#b8bac6}}
-.h{{font:700 40px 'Segoe UI',Ubuntu,Arial,sans-serif;fill:#ff6e96}}
+<style>{faces}.t{{font:700 26px {FONT};fill:#fff}}.p{{font:400 23px {FONT};fill:#b8bac6}}
+.h{{font:700 46px {FONT};fill:#ff6e96}}
 .l{{fill:none;stroke:url(#g);stroke-width:6;stroke-linecap:round}}
-@media (prefers-color-scheme: light){{.t{{fill:#1f2328}}.p{{fill:#59636e}}}}</style>
+{LIGHT}</style>
 <text x="{cx}" y="92" text-anchor="middle" class="h">Most Used Languages</text>
 <g class="l">{''.join(f'<path d="{p}"/>' for p in lids + rays)}
 <circle cx="{cx}" cy="{cy}" r="{r_iris}"/></g>
 <circle cx="{cx}" cy="{cy}" r="{r_pupil}" fill="url(#g)"/>
 {''.join(legend)}
+</svg>"""
+
+
+def render_header():
+    faces = font_faces(("700", "normal"), ("400", "italic"))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="868" height="170" viewBox="0 0 868 170">
+<style>{faces}.h{{font:700 78px {FONT};fill:#ff6e96;letter-spacing:6px}}.s{{font:italic 400 38px {FONT};fill:#fff}}{LIGHT}</style>
+<text x="434" y="88" text-anchor="middle" class="h">DOOM AGENT</text>
+<text x="434" y="144" text-anchor="middle" class="s">Designing Life</text>
+</svg>"""
+
+
+def render_tagline():
+    faces = font_faces(("400", "italic"))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="868" height="80" viewBox="0 0 868 80">
+<style>{faces}.s{{font:italic 400 40px {FONT};fill:#fff}}{LIGHT}</style>
+<text x="434" y="54" text-anchor="middle" class="s">Tech lover and eternal apprentice</text>
 </svg>"""
 
 
@@ -128,4 +169,6 @@ if __name__ == "__main__":
             sys.exit("Set GH_USER")
         langs = top(fetch_languages())
     open(OUT, "w", encoding="utf-8").write(render(langs))
-    print("wrote", OUT, langs)
+    open("header.svg", "w", encoding="utf-8").write(render_header())
+    open("tagline.svg", "w", encoding="utf-8").write(render_tagline())
+    print("wrote", OUT, "header.svg tagline.svg", langs)

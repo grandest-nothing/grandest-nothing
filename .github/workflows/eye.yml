@@ -27,5 +27,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add languages.svg
+          git add languages.svg header.svg tagline.svg
           git diff --cached --quiet || (git commit -m "Update language eye" && git push)

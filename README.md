@@ -1,12 +1,11 @@
 <div align="center">
 
-<h2>DOOM AGENT</h2>
-<h3>Designing Life</h3>
+<img src="./header.svg" width="620" alt="DOOM AGENT - Designing Life"/>
 
 
 <img src="./languages.svg" width="620" alt="Most Used Languages"/>
 
-<h2>Tech lover and eternal apprentice</h2>
+<img src="./tagline.svg" width="620" alt="Tech lover and eternal apprentice"/>
 
 <div style="display: inline_block"><br>
   <img align="center" alt="Rpdox-Js" height="30" width="40" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-plain.svg">
@@ -53,7 +52,7 @@ const rodox = {
   </div>
 </details>
 
-[![Twitter: NothingGrandest](https://img.shields.io/twitter/follow/NothingGrandest?style=social)](https://twitter.com/NothingGrandest)
+[![Instagram: grandest__nothing](https://img.shields.io/badge/Instagram-grandest____nothing-E4405F?style=flat-square&logo=Instagram&logoColor=white)](https://www.instagram.com/grandest__nothing/)
 [![Linkedin: rodolfo-ramosgn](https://img.shields.io/badge/rodolfo-ramosgn-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/rodolfo-ramosgn/)](https://www.linkedin.com/in/rodolfo-ramosgn/)
 [![GitHub: grandest-nothing](https://img.shields.io/github/followers/grandest-nothing?label=follow&style=social)](https://github.com/grandest-nothing)
 
