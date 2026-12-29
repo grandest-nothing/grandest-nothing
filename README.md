@@ -27,8 +27,8 @@ const rodox = {
         fullName: 'tarnished',
         interests: ['tech', 'wines', 'black holes'],
         motivation: [
-            'fetching sense in senseless',
-            'bringing synapses to life',
+            'fetch sense in senseless',
+            'bring synapses to life',
         ],
     },
     technical: {
