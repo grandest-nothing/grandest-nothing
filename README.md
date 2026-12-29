@@ -4,7 +4,7 @@
 <h3>Designing Life</h3>
 
 
-<img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=grandest-nothing&layout=compact&langs_count=7&theme=dracula"/>
+<img src="./languages.svg" width="620" alt="Most Used Languages"/>
 
 <h2>Tech lover and eternal apprentice</h2>
 
