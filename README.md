@@ -1,6 +1,6 @@
 <div align="center">
 
-<h2>👋 I’m crazy, but you can call me Rodox</h2>
+<h2>DOOM AGENT</h2>
 <h3>Designing Life</h3>
 
 
@@ -24,7 +24,7 @@
 ``` js
 const rodox = {
     personal: {
-        fullName: 'tarnisehd',
+        fullName: 'tarnished',
         interests: ['tech', 'wines', 'black holes'],
         motivation: [
             'fetching sense in senseless',
