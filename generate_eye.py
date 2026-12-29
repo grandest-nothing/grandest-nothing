@@ -136,7 +136,7 @@ def render(langs):
 .h{{font:700 46px {FONT};fill:#ff6e96}}
 .l{{fill:none;stroke:url(#g);stroke-width:6;stroke-linecap:round}}
 .l path,.l circle{{vector-effect:non-scaling-stroke}}
-.eye{{transform-origin:{cx}px {cy}px;animation:blink 4s ease-in-out infinite}}
+.eye{{transform-origin:{cx}px {cy}px;animation:blink 3s ease-in-out infinite}}
 @keyframes blink{{0%,90%,100%{{transform:scaleY(1)}}95%{{transform:scaleY(0.04)}}}}
 @media (prefers-reduced-motion: reduce){{.eye{{animation:none}}}}
 {LIGHT}</style>
