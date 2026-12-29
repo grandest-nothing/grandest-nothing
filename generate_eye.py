@@ -135,11 +135,18 @@ def render(langs):
 <style>{faces}.t{{font:700 26px {FONT};fill:#fff}}.p{{font:400 23px {FONT};fill:#b8bac6}}
 .h{{font:700 46px {FONT};fill:#ff6e96}}
 .l{{fill:none;stroke:url(#g);stroke-width:6;stroke-linecap:round}}
+.l path,.l circle{{vector-effect:non-scaling-stroke}}
+.eye{{transform-origin:{cx}px {cy}px;animation:blink 4s ease-in-out infinite}}
+@keyframes blink{{0%,90%,100%{{transform:scaleY(1)}}95%{{transform:scaleY(0.04)}}}}
+@media (prefers-reduced-motion: reduce){{.eye{{animation:none}}}}
 {LIGHT}</style>
 <text x="{cx}" y="92" text-anchor="middle" class="h">Most Used Languages</text>
-<g class="l">{''.join(f'<path d="{p}"/>' for p in lids + rays)}
+<g class="l">{''.join(f'<path d="{p}"/>' for p in rays)}</g>
+<g class="eye">
+<g class="l">{''.join(f'<path d="{p}"/>' for p in lids)}
 <circle cx="{cx}" cy="{cy}" r="{r_iris}"/></g>
 <circle cx="{cx}" cy="{cy}" r="{r_pupil}" fill="url(#g)"/>
+</g>
 {''.join(legend)}
 </svg>"""
 
